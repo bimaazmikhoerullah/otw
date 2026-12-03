@@ -143,9 +143,9 @@ class OtwViewModel(
         }
     }
 
-    fun updatePersonalProfile(fullName: String, phone: String, city: String) {
+    fun updatePersonalProfile(fullName: String, phone: String, city: String, nik: String = "", simNumber: String = "") {
         viewModelScope.launch {
-            val res = repository.updatePersonalProfile(currentUserId, fullName, phone, city)
+            val res = repository.updatePersonalProfile(currentUserId, fullName, phone, city, nik, simNumber)
             res.onSuccess {
                 _toastMessage.value = "Data diri berhasil diperbarui."
             }.onFailure {

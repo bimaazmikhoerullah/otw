@@ -135,20 +135,27 @@ class FirestoreRepository(
         userId: String,
         fullName: String,
         phone: String,
-        city: String
+        city: String,
+        nik: String = "",
+        simNumber: String = ""
     ): Result<Unit> {
         return try {
             val cleanName = fullName.trim().take(80)
             val cleanPhone = ValidationUtils.normalizeIndonesianPhone(phone).take(30)
             val cleanCity = city.trim().take(60)
-            db().collection(COL_USERS).document(userId).update(
-                mapOf(
-                    "fullName" to cleanName,
-                    "phone" to cleanPhone,
-                    "city" to cleanCity,
-                    "updatedAt" to FieldValue.serverTimestamp()
-                )
-            ).await()
+            val cleanNik = nik.trim().take(16)
+            val cleanSim = simNumber.trim().take(30)
+
+            val updateMap = mutableMapOf<String, Any>(
+                "fullName" to cleanName,
+                "phone" to cleanPhone,
+                "city" to cleanCity,
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            if (cleanNik.isNotBlank()) updateMap["nik"] = cleanNik
+            if (cleanSim.isNotBlank()) updateMap["simNumber"] = cleanSim
+
+            db().collection(COL_USERS).document(userId).update(updateMap).await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e

@@ -58,16 +58,13 @@ class AkunFragment : Fragment() {
         }
 
         binding.rowPersonalInfo.setOnClickListener {
-            val main = activity as? MainActivity ?: return@setOnClickListener
-            val profile = (main.viewModel.userProfileState.value as? UiState.Success)?.data
-            showEditProfileDialog(profile) { name, phone, city ->
-                main.viewModel.updatePersonalProfile(name, phone, city)
-            }
+            val ctx = context ?: return@setOnClickListener
+            startActivity(Intent(ctx, com.example.otwin.ui.profile.InformasiPribadiActivity::class.java))
         }
 
         binding.rowGuaranteeDocs.setOnClickListener {
             val ctx = context ?: return@setOnClickListener
-            startActivity(Intent(ctx, VerifikasiJaminanActivity::class.java))
+            startActivity(Intent(ctx, com.example.otwin.ui.profile.InformasiPribadiActivity::class.java))
         }
 
         binding.rowBookingHistory.setOnClickListener {
@@ -202,13 +199,15 @@ class AkunFragment : Fragment() {
 
     private fun showEditProfileDialog(
         profile: UserProfile?,
-        onSave: (String, String, String) -> Unit
+        onSave: (String, String, String, String, String) -> Unit
     ) {
         val ctx = context ?: return
         val dialogBinding = DialogEditProfileBinding.inflate(LayoutInflater.from(ctx))
         dialogBinding.etEditFullName.setText(profile?.fullName.orEmpty())
         dialogBinding.etEditPhone.setText(profile?.phone.orEmpty())
         dialogBinding.etEditCity.setText(profile?.city.orEmpty())
+        dialogBinding.etEditNik.setText(profile?.nik.orEmpty())
+        dialogBinding.etEditSim.setText(profile?.simNumber.orEmpty())
 
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setView(dialogBinding.root)
@@ -216,11 +215,18 @@ class AkunFragment : Fragment() {
             .setPositiveButton(R.string.action_save, null)
             .create()
 
+        dialogBinding.btnOpenDocumentUpload.setOnClickListener {
+            dialog.dismiss()
+            startActivity(Intent(ctx, VerifikasiJaminanActivity::class.java))
+        }
+
         dialog.setOnShowListener {
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val name = dialogBinding.etEditFullName.text?.toString().orEmpty().trim()
                 val phone = dialogBinding.etEditPhone.text?.toString().orEmpty().trim()
                 val city = dialogBinding.etEditCity.text?.toString().orEmpty().trim()
+                val nik = dialogBinding.etEditNik.text?.toString().orEmpty().trim()
+                val sim = dialogBinding.etEditSim.text?.toString().orEmpty().trim()
 
                 val nameErr = ValidationUtils.validateFullName(name)
                 val phoneErr = ValidationUtils.validatePhone(phone)
@@ -231,7 +237,7 @@ class AkunFragment : Fragment() {
                 dialogBinding.tilEditCity.error = cityErr
 
                 if (nameErr == null && phoneErr == null && cityErr == null) {
-                    onSave(name, phone, city)
+                    onSave(name, phone, city, nik, sim)
                     dialog.dismiss()
                 }
             }

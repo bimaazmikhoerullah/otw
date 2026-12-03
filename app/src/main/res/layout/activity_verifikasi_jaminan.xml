@@ -405,6 +405,7 @@
                 android:id="@+id/btnSubmitVerification"
                 style="@style/Widget.Otw.Button.Primary"
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:text="@string/action_submit_verify" />
         </LinearLayout>
     </LinearLayout>

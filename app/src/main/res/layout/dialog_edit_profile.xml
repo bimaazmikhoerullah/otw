@@ -1,58 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="@dimen/space_lg">
+    android:background="@color/otw_surface">
 
-    <TextView
-        style="@style/TextAppearance.Otw.SectionTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/account_personal_info" />
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilEditFullName"
-        style="@style/Widget.Otw.TextInputLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_md"
-        android:hint="@string/hint_full_name">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etEditFullName"
+        <TextView
+            style="@style/TextAppearance.Otw.SectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPersonName" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:text="@string/account_personal_info"
+            android:textColor="@color/otw_text_primary" />
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilEditPhone"
-        style="@style/Widget.Otw.TextInputLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_sm"
-        android:hint="@string/hint_phone">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etEditPhone"
+        <TextView
+            style="@style/TextAppearance.Otw.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="phone" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginTop="2dp"
+            android:text="@string/edit_profile_desc"
+            android:textColor="@color/otw_text_secondary" />
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilEditCity"
-        style="@style/Widget.Otw.TextInputLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_sm"
-        android:hint="Kota penjemputan">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etEditCity"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEditFullName"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textCapWords" />
-    </com.google.android.material.textfield.TextInputLayout>
-</LinearLayout>
+            android:layout_marginTop="@dimen/space_md"
+            android:hint="@string/hint_full_name"
+            app:boxStrokeColor="@color/otw_primary"
+            app:hintTextColor="@color/otw_primary"
+            app:startIconDrawable="@drawable/ic_person"
+            app:startIconTint="@color/otw_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditFullName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/hint_full_name"
+                android:inputType="textPersonName|textCapWords"
+                android:textColor="@color/otw_text_primary"
+                android:textColorHint="@color/otw_text_secondary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEditPhone"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/hint_phone"
+            app:boxStrokeColor="@color/otw_primary"
+            app:hintTextColor="@color/otw_primary"
+            app:startIconDrawable="@drawable/ic_phone"
+            app:startIconTint="@color/otw_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/hint_phone"
+                android:inputType="phone"
+                android:textColor="@color/otw_text_primary"
+                android:textColorHint="@color/otw_text_secondary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEditCity"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/hint_city_domicile"
+            app:boxStrokeColor="@color/otw_primary"
+            app:hintTextColor="@color/otw_primary"
+            app:startIconDrawable="@drawable/ic_location_on"
+            app:startIconTint="@color/otw_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditCity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/hint_city_domicile"
+                android:inputType="textCapWords"
+                android:textColor="@color/otw_text_primary"
+                android:textColorHint="@color/otw_text_secondary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEditNik"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/hint_nik"
+            app:boxStrokeColor="@color/otw_primary"
+            app:hintTextColor="@color/otw_primary"
+            app:startIconDrawable="@drawable/ic_badge"
+            app:startIconTint="@color/otw_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditNik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/hint_nik"
+                android:inputType="number"
+                android:maxLength="16"
+                android:textColor="@color/otw_text_primary"
+                android:textColorHint="@color/otw_text_secondary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEditSim"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/hint_sim"
+            app:boxStrokeColor="@color/otw_primary"
+            app:hintTextColor="@color/otw_primary"
+            app:startIconDrawable="@drawable/ic_credit_card"
+            app:startIconTint="@color/otw_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditSim"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/hint_sim"
+                android:inputType="textCapCharacters"
+                android:textColor="@color/otw_text_primary"
+                android:textColorHint="@color/otw_text_secondary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenDocumentUpload"
+            style="@style/Widget.Otw.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:minHeight="48dp"
+            android:text="@string/action_manage_docs"
+            android:textColor="@color/otw_primary"
+            app:icon="@drawable/ic_upload_file"
+            app:iconTint="@color/otw_primary"
+            app:strokeColor="@color/otw_primary" />
+    </LinearLayout>
+</ScrollView>

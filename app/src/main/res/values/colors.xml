@@ -114,26 +114,38 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- OTW Corporate Modern & Minimalist Palette -->
+    <color name="color_primary_blue">#155EEF</color>
+    <color name="color_secondary_blue">#3985FF</color>
+    <color name="color_light_blue">#EAF2FF</color>
+    <color name="color_background">#F7F9FF</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_text_primary">#14213D</color>
+    <color name="color_text_secondary">#64748B</color>
+    <color name="color_border">#D9E2F2</color>
+    <color name="color_error">#DC2626</color>
+    <color name="color_success">#16A34A</color>
+
     <!-- OTW Custom Colors -->
-    <color name="otw_background">#F8F9FF</color>
-    <color name="otw_primary">#0037B0</color>
-    <color name="otw_primary_dark">#002275</color>
+    <color name="otw_background">#F7F9FF</color>
+    <color name="otw_primary">#155EEF</color>
+    <color name="otw_primary_dark">#0F47B8</color>
     <color name="otw_on_primary">#FFFFFF</color>
-    <color name="otw_text_primary">#0A0E1A</color>
-    <color name="otw_text_secondary">#6E7385</color>
-    <color name="otw_text_muted">#8E92A4</color>
-    <color name="otw_success">#006D32</color>
-    <color name="otw_error">#BA1A1A</color>
-    <color name="otw_warning">#B25E00</color>
-    <color name="otw_surface">#F8F9FF</color>
-    <color name="otw_border">#C4C5D7</color>
-    <color name="otw_divider">#DDE3F0</color>
-    <color name="otw_surface_subtle">#E9ECF5</color>
+    <color name="otw_text_primary">#14213D</color>
+    <color name="otw_text_secondary">#64748B</color>
+    <color name="otw_text_muted">#94A3B8</color>
+    <color name="otw_success">#16A34A</color>
+    <color name="otw_error">#DC2626</color>
+    <color name="otw_warning">#D97706</color>
+    <color name="otw_surface">#FFFFFF</color>
+    <color name="otw_border">#D9E2F2</color>
+    <color name="otw_divider">#E2E8F0</color>
+    <color name="otw_surface_subtle">#F1F5F9</color>
     <color name="otw_star_gold">#FFB300</color>
-    <color name="otw_neutral_soft">#E9ECF5</color>
-    <color name="otw_primary_soft">#D6E8FF</color>
-    <color name="otw_success_soft">#B8F0BB</color>
-    <color name="otw_warning_soft">#FFECC4</color>
-    <color name="otw_error_soft">#FFDAD6</color>
-    <color name="otw_secondary_background">#E9ECF5</color>
+    <color name="otw_neutral_soft">#F1F5F9</color>
+    <color name="otw_primary_soft">#EAF2FF</color>
+    <color name="otw_success_soft">#DCFCE7</color>
+    <color name="otw_warning_soft">#FEF3C7</color>
+    <color name="otw_error_soft">#FEE2E2</color>
+    <color name="otw_secondary_background">#F1F5F9</color>
 </resources>

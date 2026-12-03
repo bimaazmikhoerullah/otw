@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <!-- Header Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/space_xs">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_back_button"
+                    android:contentDescription="@string/action_back"
+                    android:src="@drawable/ic_arrow_back" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.HeadlineLarge"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_personal_info"
+                        android:textColor="@color/color_text_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/edit_profile_desc"
+                        android:textColor="@color/color_text_secondary" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@string/account_personal_info"
+                    android:src="@drawable/ic_verified" />
+            </LinearLayout>
+
+            <!-- 1. PERSONAL INFORMATION SECTION -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/color_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_md">
+
+                    <!-- Nama Lengkap -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilFullName"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_full_name"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_person"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etFullName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_full_name"
+                            android:inputType="textPersonName|textCapWords"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Nomor Telepon -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPhone"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_phone"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_phone"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_phone"
+                            android:inputType="phone"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Email -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilEmail"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_email"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_email"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_email"
+                            android:inputType="textEmailAddress"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Tempat Lahir -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPob"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_pob"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_location"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPob"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_pob"
+                            android:inputType="textCapWords"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Tanggal Lahir -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilDob"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_dob"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:endIconDrawable="@drawable/ic_calendar"
+                        app:endIconTint="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_calendar"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDob"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:hint="@string/hint_dob"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Jenis Kelamin -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilGender"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_gender"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_gender"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/actGender"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_gender"
+                            android:inputType="none"
+                            android:textColor="@color/color_text_primary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Kota Domisili -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCity"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_city_domicile"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_city"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/actCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_city_domicile"
+                            android:inputType="none"
+                            android:textColor="@color/color_text_primary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Alamat Lengkap -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAddress"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_address"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_home"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="72dp"
+                            android:gravity="top"
+                            android:hint="@string/hint_address"
+                            android:inputType="textMultiLine"
+                            android:maxLines="3"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Kode Pos -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPostalCode"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_postal_code"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_postal_code"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPostalCode"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_postal_code"
+                            android:inputType="number"
+                            android:maxLength="5"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 2. IDENTITY VERIFICATION SECTION -->
+            <TextView
+                style="@style/TextAppearance.Otw.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/section_identity_data_title"
+                android:textColor="@color/color_text_primary" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/color_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_md">
+
+                    <!-- Nomor NIK KTP -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilNik"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_nik"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_id_card"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etNik"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_nik"
+                            android:inputType="number"
+                            android:maxLength="16"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Foto KTP Upload -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:background="@drawable/bg_upload_area"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="@string/label_ktp_photo"
+                            android:src="@drawable/ic_image"
+                            app:tint="@color/color_primary_blue" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextAppearance.Otw.Body"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_ktp_photo"
+                                android:textColor="@color/color_text_primary"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvKtpStatus"
+                                style="@style/TextAppearance.Otw.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/upload_specs"
+                                android:textColor="@color/color_text_secondary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnUploadKtp"
+                            style="@style/Widget.Otw.Button.Outlined"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/action_upload_photo"
+                            android:textColor="@color/color_primary_blue"
+                            app:icon="@drawable/ic_upload"
+                            app:iconTint="@color/color_primary_blue"
+                            app:strokeColor="@color/color_primary_blue" />
+                    </LinearLayout>
+
+                    <!-- Nomor SIM A -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilSim"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:hint="@string/hint_sim"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_id_card"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etSim"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_sim"
+                            android:inputType="textCapCharacters"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Foto SIM A Upload -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:background="@drawable/bg_upload_area"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="@string/label_sim_photo"
+                            android:src="@drawable/ic_image"
+                            app:tint="@color/color_primary_blue" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextAppearance.Otw.Body"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_sim_photo"
+                                android:textColor="@color/color_text_primary"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSimStatus"
+                                style="@style/TextAppearance.Otw.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/upload_specs"
+                                android:textColor="@color/color_text_secondary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnUploadSim"
+                            style="@style/Widget.Otw.Button.Outlined"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/action_upload_photo"
+                            android:textColor="@color/color_primary_blue"
+                            app:icon="@drawable/ic_upload"
+                            app:iconTint="@color/color_primary_blue"
+                            app:strokeColor="@color/color_primary_blue" />
+                    </LinearLayout>
+
+                    <!-- Foto Selfie KTP Upload -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:background="@drawable/bg_upload_area"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:contentDescription="@string/label_selfie_photo"
+                            android:src="@drawable/ic_camera"
+                            app:tint="@color/color_primary_blue" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/TextAppearance.Otw.Body"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_selfie_photo"
+                                android:textColor="@color/color_text_primary"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSelfieStatus"
+                                style="@style/TextAppearance.Otw.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/upload_specs"
+                                android:textColor="@color/color_text_secondary" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnUploadSelfie"
+                            style="@style/Widget.Otw.Button.Outlined"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/action_upload_photo"
+                            android:textColor="@color/color_primary_blue"
+                            app:icon="@drawable/ic_upload"
+                            app:iconTint="@color/color_primary_blue"
+                            app:strokeColor="@color/color_primary_blue" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 3. EMERGENCY CONTACT SECTION -->
+            <TextView
+                style="@style/TextAppearance.Otw.SectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/section_emergency_contact"
+                android:textColor="@color/color_text_primary" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                app:cardBackgroundColor="@color/color_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/color_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_md">
+
+                    <!-- Nama Kontak Darurat -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilEmergencyName"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_emergency_name"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_person"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEmergencyName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_emergency_name"
+                            android:inputType="textPersonName|textCapWords"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Nomor Telepon Kontak Darurat -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilEmergencyPhone"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_sm"
+                        android:hint="@string/hint_emergency_phone"
+                        app:boxStrokeColor="@color/color_primary_blue"
+                        app:hintTextColor="@color/color_primary_blue"
+                        app:startIconDrawable="@drawable/ic_phone"
+                        app:startIconTint="@color/color_primary_blue">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEmergencyPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:hint="@string/hint_emergency_phone"
+                            android:inputType="phone"
+                            android:textColor="@color/color_text_primary"
+                            android:textColorHint="@color/color_text_secondary" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Save Action Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveData"
+                style="@style/Widget.Otw.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_lg"
+                android:minHeight="56dp"
+                android:text="@string/action_save_data"
+                android:textSize="16sp"
+                app:icon="@drawable/ic_save"
+                app:iconTint="@color/color_surface" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
