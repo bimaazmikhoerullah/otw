@@ -36,8 +36,8 @@ class AkunFragment : Fragment() {
     private val pickAvatarLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri ->
-        if (uri != null) {
-            (requireActivity() as MainActivity).viewModel.uploadProfilePhoto(uri)
+        if (uri != null && isAdded) {
+            (activity as? MainActivity)?.viewModel?.uploadProfilePhoto(uri)
         }
     }
 
@@ -52,34 +52,37 @@ class AkunFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val main = requireActivity() as MainActivity
-        val viewModel = main.viewModel
 
         binding.btnChangeAvatar.setOnClickListener {
-            pickAvatarLauncher.launch("image/*")
+            runCatching { pickAvatarLauncher.launch("image/*") }
         }
 
         binding.rowPersonalInfo.setOnClickListener {
-            val profile = (viewModel.userProfileState.value as? UiState.Success)?.data
-            showEditProfileDialog(profile, viewModel::updatePersonalProfile)
+            val main = activity as? MainActivity ?: return@setOnClickListener
+            val profile = (main.viewModel.userProfileState.value as? UiState.Success)?.data
+            showEditProfileDialog(profile) { name, phone, city ->
+                main.viewModel.updatePersonalProfile(name, phone, city)
+            }
         }
 
         binding.rowGuaranteeDocs.setOnClickListener {
-            startActivity(Intent(requireContext(), VerifikasiJaminanActivity::class.java))
+            val ctx = context ?: return@setOnClickListener
+            startActivity(Intent(ctx, VerifikasiJaminanActivity::class.java))
         }
 
         binding.rowBookingHistory.setOnClickListener {
-            main.selectTab(R.id.nav_pesanan)
+            (activity as? MainActivity)?.selectTab(R.id.nav_pesanan)
         }
 
         binding.switchOrderNotifications.setOnCheckedChangeListener { _, isChecked ->
             if (!suppressSwitchCallback) {
-                viewModel.updateNotificationsEnabled(isChecked)
+                (activity as? MainActivity)?.viewModel?.updateNotificationsEnabled(isChecked)
             }
         }
 
         binding.rowHelpCenter.setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext())
+            val ctx = context ?: return@setOnClickListener
+            MaterialAlertDialogBuilder(ctx)
                 .setTitle(R.string.account_help_center)
                 .setMessage(
                     "Pusat Bantuan OTW.in:\n\n" +
@@ -92,41 +95,49 @@ class AkunFragment : Fragment() {
         }
 
         binding.btnSignOut.setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext())
+            val ctx = context ?: return@setOnClickListener
+            MaterialAlertDialogBuilder(ctx)
                 .setTitle("Keluar dari Akun")
                 .setMessage("Apakah Anda yakin ingin keluar dari sesi OTW.in?")
                 .setNegativeButton(R.string.action_cancel, null)
                 .setPositiveButton(R.string.action_sign_out) { _, _ ->
-                    main.performLogout()
+                    (activity as? MainActivity)?.performLogout()
                 }
                 .show()
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                val main = activity as? MainActivity ?: return@repeatOnLifecycle
+                val vm = main.viewModel
+
                 combine(
-                    viewModel.userProfileState,
-                    viewModel.bookingsState,
-                    viewModel.notificationsState
+                    vm.userProfileState,
+                    vm.bookingsState,
+                    vm.notificationsState
                 ) { profileState, bookingsState, notifications ->
                     Triple(profileState, bookingsState, notifications)
                 }.collect { (profileState, bookingsState, notifications) ->
-                    if (!isAdded || _binding == null) return@collect
+                    val b = _binding ?: return@collect
+                    if (!isAdded) return@collect
+
                     val profile = (profileState as? UiState.Success)?.data
                     val bookings = (bookingsState as? UiState.Success)?.data.orEmpty()
                     val hasUnread = (profile?.notificationsEnabled ?: true) &&
                         notifications.any { !it.isRead }
 
-                    HeaderHelper.bindMainHeader(
-                        binding = binding.headerAkun,
-                        firstName = profile?.firstName.orEmpty(),
-                        city = profile?.city.orEmpty(),
-                        hasUnreadNotifications = hasUnread,
-                        onCityClick = { main.openCityPicker() },
-                        onNotificationsClick = { main.openNotifications() }
-                    )
+                    runCatching {
+                        HeaderHelper.bindMainHeader(
+                            binding = b.headerAkun,
+                            firstName = profile?.firstName.orEmpty(),
+                            city = profile?.city.orEmpty(),
+                            hasUnreadNotifications = hasUnread,
+                            onCityClick = { (activity as? MainActivity)?.openCityPicker() },
+                            onNotificationsClick = { (activity as? MainActivity)?.openNotifications() }
+                        )
 
-                    bindProfile(profile, bookings.size)
+                        bindProfile(profile, bookings.size)
+                    }
                 }
             }
         }
@@ -134,40 +145,42 @@ class AkunFragment : Fragment() {
 
     private fun bindProfile(profile: UserProfile?, orderCount: Int) {
         val ctx = context ?: return
-        if (!isAdded || _binding == null) return
+        val b = _binding ?: return
+        if (!isAdded) return
+
         val displayName = profile?.fullName?.ifBlank { "Pelanggan OTW.in" } ?: "Memuat..."
-        binding.tvAccountName.text = displayName
-        binding.tvAccountEmail.text = profile?.email.orEmpty().ifBlank { "-" }
-        binding.tvAccountPhone.text = profile?.phone.orEmpty().ifBlank { "Nomor HP belum diisi" }
-        binding.tvAccountInitials.text = FormatUtils.extractInitials(displayName)
+        b.tvAccountName.text = displayName
+        b.tvAccountEmail.text = profile?.email.orEmpty().ifBlank { "-" }
+        b.tvAccountPhone.text = profile?.phone.orEmpty().ifBlank { "Nomor HP belum diisi" }
+        b.tvAccountInitials.text = FormatUtils.extractInitials(displayName)
 
         val photoUrl = profile?.profilePhotoUrl.orEmpty()
         if (photoUrl.isNotBlank()) {
-            binding.ivAccountAvatar.visibility = View.VISIBLE
-            binding.ivAccountAvatar.load(photoUrl) { crossfade(true) }
+            b.ivAccountAvatar.visibility = View.VISIBLE
+            runCatching { b.ivAccountAvatar.load(photoUrl) { crossfade(true) } }
         } else {
-            binding.ivAccountAvatar.visibility = View.GONE
+            b.ivAccountAvatar.visibility = View.GONE
         }
 
-        binding.tvAccountVerificationBadge.text =
+        b.tvAccountVerificationBadge.text =
             profile?.overallVerificationLabel ?: "Belum Terverifikasi"
         when {
             profile?.isFullyVerified == true -> {
-                binding.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_success_soft)
-                binding.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_success))
+                b.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_success_soft)
+                b.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_success))
             }
             profile?.hasRejectedDocument == true -> {
-                binding.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_error_soft)
-                binding.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_error))
+                b.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_error_soft)
+                b.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_error))
             }
             profile?.ktpStatus == DocumentVerificationStatus.PENDING ||
                 profile?.simStatus == DocumentVerificationStatus.PENDING -> {
-                binding.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_warning_soft)
-                binding.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_warning))
+                b.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_warning_soft)
+                b.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_warning))
             }
             else -> {
-                binding.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_neutral_soft)
-                binding.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_text_secondary))
+                b.tvAccountVerificationBadge.setBackgroundResource(R.drawable.bg_badge_neutral_soft)
+                b.tvAccountVerificationBadge.setTextColor(ContextCompat.getColor(ctx, R.color.otw_text_secondary))
             }
         }
 
@@ -177,13 +190,13 @@ class AkunFragment : Fragment() {
         val simLabel = DocumentVerificationStatus.toIndonesianLabel(
             profile?.simStatus ?: DocumentVerificationStatus.NOT_UPLOADED
         )
-        binding.tvGuaranteeDocsSub.text = "KTP: $ktpLabel • SIM A: $simLabel"
-        binding.tvBookingHistorySub.text = "$orderCount transaksi tercatat"
-        binding.tvPersonalInfoSub.text = profile?.city?.ifBlank { "Lengkapi kota & kontak" }
+        b.tvGuaranteeDocsSub.text = "KTP: $ktpLabel • SIM A: $simLabel"
+        b.tvBookingHistorySub.text = "$orderCount transaksi tercatat"
+        b.tvPersonalInfoSub.text = profile?.city?.ifBlank { "Lengkapi kota & kontak" }
             ?: "Lengkapi kota & kontak"
 
         suppressSwitchCallback = true
-        binding.switchOrderNotifications.isChecked = profile?.notificationsEnabled ?: true
+        b.switchOrderNotifications.isChecked = profile?.notificationsEnabled ?: true
         suppressSwitchCallback = false
     }
 
@@ -191,12 +204,13 @@ class AkunFragment : Fragment() {
         profile: UserProfile?,
         onSave: (String, String, String) -> Unit
     ) {
-        val dialogBinding = DialogEditProfileBinding.inflate(LayoutInflater.from(requireContext()))
+        val ctx = context ?: return
+        val dialogBinding = DialogEditProfileBinding.inflate(LayoutInflater.from(ctx))
         dialogBinding.etEditFullName.setText(profile?.fullName.orEmpty())
         dialogBinding.etEditPhone.setText(profile?.phone.orEmpty())
         dialogBinding.etEditCity.setText(profile?.city.orEmpty())
 
-        val dialog = MaterialAlertDialogBuilder(requireContext())
+        val dialog = MaterialAlertDialogBuilder(ctx)
             .setView(dialogBinding.root)
             .setNegativeButton(R.string.action_cancel, null)
             .setPositiveButton(R.string.action_save, null)
