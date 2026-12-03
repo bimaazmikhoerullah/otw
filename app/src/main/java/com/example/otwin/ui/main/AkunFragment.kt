@@ -59,12 +59,12 @@ class AkunFragment : Fragment() {
 
         binding.rowPersonalInfo.setOnClickListener {
             val ctx = context ?: return@setOnClickListener
-            startActivity(Intent(ctx, com.example.otwin.ui.profile.InformasiPribadiActivity::class.java))
+            startActivity(Intent(ctx, com.example.otwin.ui.booking.InformasiPribadiActivity::class.java))
         }
 
         binding.rowGuaranteeDocs.setOnClickListener {
             val ctx = context ?: return@setOnClickListener
-            startActivity(Intent(ctx, com.example.otwin.ui.profile.InformasiPribadiActivity::class.java))
+            startActivity(Intent(ctx, com.example.otwin.ui.booking.InformasiPribadiActivity::class.java))
         }
 
         binding.rowBookingHistory.setOnClickListener {

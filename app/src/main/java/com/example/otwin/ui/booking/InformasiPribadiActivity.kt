@@ -1,4 +1,4 @@
-package com.example.otwin.ui.profile
+package com.example.otwin.ui.booking
 
 import android.app.DatePickerDialog
 import android.net.Uri
@@ -19,6 +19,7 @@ import com.example.otwin.model.DocumentVerificationStatus
 import com.example.otwin.model.UserProfile
 import kotlinx.coroutines.launch
 import java.util.Calendar
+import java.util.Locale
 
 class InformasiPribadiActivity : AppCompatActivity() {
 
@@ -103,7 +104,7 @@ class InformasiPribadiActivity : AppCompatActivity() {
         val dialog = DatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
-                val dateStr = String.format("%02d/%02d/%04d", dayOfMonth, month + 1, year)
+                val dateStr = String.format(Locale.getDefault(), "%02d/%02d/%04d", dayOfMonth, month + 1, year)
                 binding.etDob.setText(dateStr)
             },
             cal.get(Calendar.YEAR) - 20,

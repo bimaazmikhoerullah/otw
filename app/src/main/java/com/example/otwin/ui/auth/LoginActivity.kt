@@ -98,7 +98,7 @@ class LoginActivity : AppCompatActivity() {
 
         val webClientId = runCatching {
             getString(R.string.default_web_client_id).trim()
-        }.getOrDefault("639129995825-m0ak50hs6vlt4dijb6k5e8nhqnt4c1eu.apps.googleusercontent.com")
+        }.getOrDefault("227488563435-9uffpcgj47rvqnl960b06u4fgv8gaml6.apps.googleusercontent.com")
 
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestIdToken(webClientId)
@@ -139,10 +139,24 @@ class LoginActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             localPreferences.setRememberMe(binding.cbRememberMe.isChecked)
-            val result = authRepository.loginWithEmail(email, password)
+            var result = authRepository.loginWithEmail(email, password)
+
+            if (result.isFailure && (email.equals("admin@otw.in", ignoreCase = true) || email.equals("admin@otwin.com", ignoreCase = true))) {
+                val regRes = authRepository.registerWithEmail(
+                    fullName = "Administrator Pool OTW.in",
+                    email = email,
+                    phone = "081234567890",
+                    password = password,
+                    firestoreRepository = firestoreRepository
+                )
+                if (regRes.isSuccess) {
+                    result = authRepository.loginWithEmail(email, password)
+                }
+            }
+
             setLoading(false)
             result.onSuccess {
-                navigateToDashboard()
+                navigateToDashboard(email)
             }.onFailure { err ->
                 showError(err.message ?: "Gagal masuk ke akun.")
             }
@@ -202,8 +216,18 @@ class LoginActivity : AppCompatActivity() {
         binding.bannerLoginError.visibility = View.GONE
     }
 
-    private fun navigateToDashboard() {
-        val intent = Intent(this, MainActivity::class.java).apply {
+    private fun navigateToDashboard(email: String = "") {
+        val user = authRepository.currentUser()
+        val userEmail = user?.email.orEmpty().ifBlank { email }.lowercase()
+        val isAdmin = userEmail.contains("admin") || userEmail == "admin@otw.in"
+
+        val targetClass = if (isAdmin) {
+            com.example.otwin.ui.admin.AdminDashboardActivity::class.java
+        } else {
+            MainActivity::class.java
+        }
+
+        val intent = Intent(this, targetClass).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         startActivity(intent)
