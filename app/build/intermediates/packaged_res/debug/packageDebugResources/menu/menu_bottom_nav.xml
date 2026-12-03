@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Beranda" />
+    <item
+        android:id="@+id/nav_armada"
+        android:icon="@drawable/ic_directions_car"
+        android:title="Armada" />
+    <item
+        android:id="@+id/nav_pesanan"
+        android:icon="@drawable/ic_receipt_long"
+        android:title="Pesanan" />
+    <item
+        android:id="@+id/nav_akun"
+        android:icon="@drawable/ic_person"
+        android:title="Akun" />
+</menu>

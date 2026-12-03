@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_xs"
+    android:background="@drawable/bg_card_surface_sm"
+    android:orientation="vertical"
+    android:padding="@dimen/space_sm">
+
+    <TextView
+        android:id="@+id/tvNotificationTitle"
+        style="@style/TextAppearance.Otw.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        tools:text="Status Pembayaran" />
+
+    <TextView
+        android:id="@+id/tvNotificationBody"
+        style="@style/TextAppearance.Otw.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        tools:text="Pesanan OTW-2026-084 menunggu verifikasi admin." />
+
+    <TextView
+        android:id="@+id/tvNotificationTime"
+        style="@style/TextAppearance.Otw.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/otw_text_muted"
+        android:textSize="11sp"
+        tools:text="Baru saja" />
+</LinearLayout>

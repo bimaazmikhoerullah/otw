@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/otw_background"
+    android:fitsSystemWindows="true">
+
+    <include
+        android:id="@+id/headerDetail"
+        layout="@layout/view_contextual_header"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/stateDetail"
+        layout="@layout/view_state_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerDetail" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollDetailContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/layoutDetailBottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerDetail">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <!-- Vehicle Image Gallery -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/vehicle_detail_image_height"
+                android:background="@drawable/bg_card_secondary">
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/vpDetailGallery"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tvDetailAvailability"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/space_sm"
+                    android:background="@drawable/bg_badge_success_soft"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/otw_success"
+                    android:textStyle="bold"
+                    tools:text="Tersedia" />
+
+                <TextView
+                    android:id="@+id/tvGalleryCounter"
+                    style="@style/TextAppearance.Otw.Mono"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="@dimen/space_sm"
+                    android:background="@drawable/bg_card_surface_sm"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:textSize="11sp"
+                    tools:text="1 / 1" />
+            </FrameLayout>
+
+            <!-- Title, Category & Plate -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvDetailCategory"
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_primary_soft"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/otw_primary"
+                        android:textStyle="bold"
+                        tools:text="City Car" />
+
+                    <TextView
+                        android:id="@+id/tvDetailName"
+                        style="@style/TextAppearance.Otw.PageTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        tools:text="Honda Brio RS" />
+
+                    <TextView
+                        android:id="@+id/tvDetailPlate"
+                        style="@style/TextAppearance.Otw.Mono"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/otw_text_secondary"
+                        android:textSize="13sp"
+                        tools:text="2024 • B 1824 KJA" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_warning_soft"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_star"
+                        app:tint="@color/otw_star_gold" />
+
+                    <TextView
+                        android:id="@+id/tvDetailRating"
+                        style="@style/TextAppearance.Otw.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:textStyle="bold"
+                        tools:text="4.9" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Specifications Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_specs_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Transmisi" />
+
+                        <TextView
+                            android:id="@+id/tvSpecTransmission"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textStyle="bold"
+                            tools:text="Matic" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Kapasitas" />
+
+                        <TextView
+                            android:id="@+id/tvSpecSeats"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textStyle="bold"
+                            tools:text="5 Kursi" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bahan Bakar" />
+
+                        <TextView
+                            android:id="@+id/tvSpecFuel"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textStyle="bold"
+                            tools:text="Bensin" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lokasi Pool" />
+
+                        <TextView
+                            android:id="@+id/tvSpecPool"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textStyle="bold"
+                            tools:text="Pool Kemang, Jakarta Selatan" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Rental Dates & Duration Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_schedule_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnPickStartDate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_secondary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_sm">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/detail_start_date" />
+
+                        <TextView
+                            android:id="@+id/tvStartDateValue"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textStyle="bold"
+                            tools:text="12 Des 2026" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnPickEndDate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card_secondary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_sm">
+
+                        <TextView
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/detail_end_date" />
+
+                        <TextView
+                            android:id="@+id/tvEndDateValue"
+                            style="@style/TextAppearance.Otw.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textStyle="bold"
+                            tools:text="14 Des 2026" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="Pilihan Durasi Cepat" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/chipDuration1"
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="@dimen/space_xs"
+                            android:background="@drawable/bg_chip_selector"
+                            android:gravity="center"
+                            android:paddingHorizontal="12dp"
+                            android:text="1 Hari"
+                            android:textColor="@color/selector_chip_text"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipDuration2"
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="@dimen/space_xs"
+                            android:background="@drawable/bg_chip_selector"
+                            android:gravity="center"
+                            android:paddingHorizontal="12dp"
+                            android:text="2 Hari"
+                            android:textColor="@color/selector_chip_text"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipDuration3"
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="@dimen/space_xs"
+                            android:background="@drawable/bg_chip_selector"
+                            android:gravity="center"
+                            android:paddingHorizontal="12dp"
+                            android:text="3 Hari"
+                            android:textColor="@color/selector_chip_text"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipDuration7"
+                            style="@style/TextAppearance.Otw.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:background="@drawable/bg_chip_selector"
+                            android:gravity="center"
+                            android:paddingHorizontal="12dp"
+                            android:text="7 Hari"
+                            android:textColor="@color/selector_chip_text"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/detail_duration_label"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnDecreaseDays"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_card_surface_sm"
+                        android:contentDescription="Kurangi durasi hari"
+                        android:src="@drawable/ic_remove"
+                        app:tint="@color/otw_text_primary" />
+
+                    <TextView
+                        android:id="@+id/tvDaysCount"
+                        style="@style/TextAppearance.Otw.Mono"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="@dimen/space_md"
+                        tools:text="2 Hari" />
+
+                    <ImageButton
+                        android:id="@+id/btnIncreaseDays"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_card_surface_sm"
+                        android:contentDescription="Tambah durasi hari"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/otw_text_primary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bannerConflictError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:background="@drawable/bg_badge_error_soft"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_sm"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_error_outline"
+                        app:tint="@color/otw_error" />
+
+                    <TextView
+                        android:id="@+id/tvConflictError"
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:textColor="@color/otw_error"
+                        tools:text="Unit sedang dipesan pada rentang tanggal ini." />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Price Calculation Summary -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_secondary"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tarif harian" />
+
+                    <TextView
+                        android:id="@+id/tvDailyRateSummary"
+                        style="@style/TextAppearance.Otw.Mono"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="13sp"
+                        tools:text="Rp 320.000" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvSubtotalFormulaLabel"
+                        style="@style/TextAppearance.Otw.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textStyle="bold"
+                        tools:text="Subtotal (2 hari)" />
+
+                    <TextView
+                        android:id="@+id/tvSubtotalAmount"
+                        style="@style/TextAppearance.Otw.MonoAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="Rp 640.000" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Sticky CTA -->
+    <LinearLayout
+        android:id="@+id/layoutDetailBottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/otw_surface"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_thin"
+            android:background="@color/otw_border" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_md">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_subtotal_label" />
+
+                <TextView
+                    android:id="@+id/tvBottomSubtotal"
+                    style="@style/TextAppearance.Otw.MonoAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Rp 640.000" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnContinueToVerify"
+                style="@style/Widget.Otw.Button.Primary"
+                android:layout_width="wrap_content"
+                android:paddingHorizontal="@dimen/space_xl"
+                android:text="@string/action_continue" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

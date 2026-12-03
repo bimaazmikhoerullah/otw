@@ -1,0 +1,32 @@
+package com.example.otwin.data.admin
+
+data class VerificationOrderEntity(
+    val id: Int = 0,
+    val bookingCode: String,
+    val customerName: String,
+    val customerInitials: String,
+    val customerEmail: String,
+    val customerPhone: String,
+    val vehicleName: String,
+    val vehicleShortName: String,
+    val vehicleImageUrl: String,
+    val durationDays: Int,
+    val scheduleSummary: String,
+    val paymentMethod: String,
+    val totalAmount: Int,
+    val status: String, // "pending", "approved", "rejected"
+    val nikKtp: String,
+    val simNumber: String,
+    val simExpiry: String,
+    val uploadedAt: String,
+    val ktpFileName: String,
+    val ktpFileSize: String,
+    val ktpQualityLabel: String,
+    val simFileName: String,
+    val simFileSize: String,
+    val simQualityLabel: String,
+    val simQualityWarning: Boolean,
+    val docSummaryBadge: String,
+    val adminNote: String = "",
+    val decisionDateLabel: String = "18 Des 2026",
+)

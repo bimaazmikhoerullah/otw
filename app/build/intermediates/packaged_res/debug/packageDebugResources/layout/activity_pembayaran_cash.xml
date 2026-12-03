@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/otw_background"
+    android:fitsSystemWindows="true">
+
+    <include
+        android:id="@+id/headerCash"
+        layout="@layout/view_contextual_header"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/layoutCashBottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerCash">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <!-- Booking Code & Cash Payment Status -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_secondary"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_payments"
+                        app:tint="@color/otw_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.SectionTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:text="Cash (Bayar di Pool)" />
+
+                    <TextView
+                        android:id="@+id/tvCashStatusBadge"
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_warning_soft"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/otw_warning"
+                        android:textStyle="bold"
+                        tools:text="Menunggu" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="Kode Booking" />
+
+                <TextView
+                    android:id="@+id/tvCashBookingCode"
+                    style="@style/TextAppearance.Otw.Mono"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="18sp"
+                    tools:text="OTW-2026-084" />
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/cash_subtitle" />
+            </LinearLayout>
+
+            <!-- Amount Due & Admin Verification -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Pembayaran Tunai" />
+
+                <TextView
+                    android:id="@+id/tvCashAmount"
+                    style="@style/TextAppearance.Otw.MonoAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="20sp"
+                    tools:text="Rp 650.000" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border_thin"
+                    android:layout_marginVertical="@dimen/space_sm"
+                    android:background="@color/otw_divider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/TextAppearance.Otw.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Verifikasi Admin" />
+
+                    <TextView
+                        android:id="@+id/tvCashAdminIndicator"
+                        style="@style/TextAppearance.Otw.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_warning_soft"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/otw_warning"
+                        android:textStyle="bold"
+                        tools:text="Menunggu Konfirmasi Admin" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCashAdminNote"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    tools:text="Hanya admin OTW.in yang dapat mengonfirmasi pembayaran tunai setelah transaksi diterima di pool." />
+            </LinearLayout>
+
+            <!-- Pool Location Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cash_pool_title" />
+
+                <TextView
+                    android:id="@+id/tvCashPoolName"
+                    style="@style/TextAppearance.Otw.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textStyle="bold"
+                    tools:text="Pool Kemang, Jakarta Selatan" />
+
+                <TextView
+                    android:id="@+id/tvCashPoolAddress"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    tools:text="Alamat pool akan tampil sesuai data pool terdaftar di Firebase." />
+
+                <TextView
+                    android:id="@+id/tvCashPoolHours"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/otw_primary"
+                    android:visibility="gone"
+                    tools:text="Jam Operasional: 07.00 - 22.00 WIB"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <!-- Payment Instructions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    style="@style/TextAppearance.Otw.SectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cash_instructions_title" />
+
+                <TextView
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/cash_instructions_body" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/layoutCashBottom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/otw_surface"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/border_thin"
+            android:background="@color/otw_border" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_md">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCashRefresh"
+                style="@style/Widget.Otw.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_marginEnd="@dimen/space_xs"
+                android:layout_weight="1"
+                android:text="@string/action_refresh_status"
+                app:icon="@drawable/ic_refresh"
+                app:iconSize="18dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCashViewStatus"
+                style="@style/Widget.Otw.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_marginStart="@dimen/space_xs"
+                android:layout_weight="1"
+                android:text="@string/action_view_orders" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

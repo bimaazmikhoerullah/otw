@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="border_thin">1dp</dimen>
+    <dimen name="border_selected">2dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_lg">20dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
+    <dimen name="brand_box_size">80dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="vehicle_detail_image_height">240dp</dimen>
+    <dimen name="qris_image_size">220dp</dimen>
+    <dimen name="button_height_sm">40dp</dimen>
+    <dimen name="doc_preview_height">180dp</dimen>
+    <dimen name="avatar_size">64dp</dimen>
+    <dimen name="vehicle_thumb_width">96dp</dimen>
+    <dimen name="vehicle_thumb_height">72dp</dimen>
+    <dimen name="vehicle_card_image_height">160dp</dimen>
+    <dimen name="header_height">56dp</dimen>
+</resources>

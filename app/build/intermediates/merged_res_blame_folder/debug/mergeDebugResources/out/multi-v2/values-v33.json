@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.example.otwin.app-mergeDebugResources-63:/values-v33/values-v33.xml",
+            "map": [
+                {
+                    "source": "/home/xav/.gradle/caches/9.6.0/transforms/d355876d38519e2fb127b5757c89a84b/transformed/material-1.14.0/res/values-v33/values-v33.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,159,263,366",
+                        "endColumns": "103,103,102,103",
+                        "endOffsets": "154,258,361,465"
+                    }
+                }
+            ]
+        }
+    ]
+}

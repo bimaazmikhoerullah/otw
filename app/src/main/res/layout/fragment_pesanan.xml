@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/otw_background"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/headerPesanan"
+        layout="@layout/view_main_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingTop="@dimen/space_md"
+        android:paddingBottom="@dimen/space_xs">
+
+        <TextView
+            style="@style/TextAppearance.Otw.PageTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/orders_title" />
+
+        <TextView
+            style="@style/TextAppearance.Otw.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/orders_subtitle"
+            android:textColor="@color/otw_text_secondary" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tabOrdersAll"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/tab_orders_all"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tabOrdersActive"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/tab_orders_active"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tabOrdersPending"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/tab_orders_pending"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tabOrdersDone"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/tab_orders_done"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshOrders"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvOrders"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="@dimen/space_md" />
+
+            <include
+                android:id="@+id/stateOrders"
+                layout="@layout/view_state_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

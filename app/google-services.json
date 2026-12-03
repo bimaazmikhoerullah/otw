@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "493982086263",
+    "firebase_url": "https://otwin-73599-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "otwin-73599",
+    "storage_bucket": "otwin-73599.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493982086263:android:e0bba0343c08d5a1cd4272",
+        "android_client_info": {
+          "package_name": "com.example.otwin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "493982086263-q35gfj24b80qiveo0hc5m29njebhst8m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.otwin",
+            "certificate_hash": "3107a9f1696d3c2f3fe2422dc6c71ab333c51be2"
+          }
+        },
+        {
+          "client_id": "493982086263-85etaqi76t9kk89akspul1lt785qc9m4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYAsyyxm774P_RCNS_MytFcZ2nuRoqK_s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "493982086263-85etaqi76t9kk89akspul1lt785qc9m4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

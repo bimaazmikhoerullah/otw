@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/otw_background"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/headerArmada"
+        layout="@layout/view_main_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingTop="@dimen/space_md"
+        android:paddingBottom="@dimen/space_xs">
+
+        <TextView
+            style="@style/TextAppearance.Otw.PageTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/armada_title" />
+
+        <TextView
+            style="@style/TextAppearance.Otw.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/armada_subtitle"
+            android:textColor="@color/otw_text_secondary" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilArmadaSearch"
+            style="@style/Widget.Otw.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/armada_search_hint"
+            app:startIconDrawable="@drawable/ic_search"
+            app:startIconTint="@color/otw_text_secondary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etArmadaSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chipArmadaAll"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/chip_all"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipArmadaCity"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/chip_city_car"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipArmadaMpv"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/chip_mpv"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipArmadaSuv"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/chip_suv"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/chipArmadaEv"
+                    style="@style/TextAppearance.Otw.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_chip_selector"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/space_md"
+                    android:text="@string/chip_ev"
+                    android:textColor="@color/selector_chip_text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/tvArmadaCount"
+            style="@style/TextAppearance.Otw.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            tools:text="0 unit ditemukan" />
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshArmada"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvArmadaVehicles"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:padding="@dimen/space_md" />
+
+            <include
+                android:id="@+id/stateArmada"
+                layout="@layout/view_state_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>
