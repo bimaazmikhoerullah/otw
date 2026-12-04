@@ -290,7 +290,11 @@ int id bannerLoginError 0x0
 int id bannerRegisterError 0x0
 int id bottomNavAdmin 0x0
 int id bottomNavigation 0x0
+int id btnAdminFinancialReport 0x0
 int id btnAdminLogout 0x0
+int id btnAdminMaintenance 0x0
+int id btnAdminPricingPromo 0x0
+int id btnAdminReturnInspection 0x0
 int id btnApprove 0x0
 int id btnBack 0x0
 int id btnBookingPrimary 0x0
@@ -599,6 +603,10 @@ int id tvLihatMobilHarga 0x0
 int id tvLihatMobilKategori 0x0
 int id tvLihatMobilNama 0x0
 int id tvLoginError 0x0
+int id tvMetricActive 0x0
+int id tvMetricAvailable 0x0
+int id tvMetricPending 0x0
+int id tvMetricRevenue 0x0
 int id tvNotificationBody 0x0
 int id tvNotificationTime 0x0
 int id tvNotificationTitle 0x0

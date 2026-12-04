@@ -4,12 +4,16 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/view_contextual_header.xml"
     },
     {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_upload_area_error.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_upload_area_error.xml"
+    },
+    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_fragment_home.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/fragment_home.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_input_error.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_input_error.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_badge_error.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_badge_error.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_calendar_today.xml.flat",
@@ -20,8 +24,12 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_card_surface.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_header.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_header.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_verified.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_verified.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_id_card.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_id_card.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-xxxhdpi_ic_launcher.webp.flat",
@@ -40,40 +48,28 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_card_selected.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_gender.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_gender.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_divider.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_divider.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_button_primary.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_button_primary.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_img_qris_sample.jpg.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/img_qris_sample.jpg"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_date_picker.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_date_picker.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_home.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_home.xml"
-    },
-    {
-        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_favorite_filled.xml.flat",
-        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_favorite_filled.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_upload.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_upload.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_home_schedule.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_home_schedule.xml"
     },
     {
-        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_camera_alt.xml.flat",
-        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_camera_alt.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_favorite_filled.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_favorite_filled.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_screen.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_screen.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_camera_alt.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_camera_alt.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_card_surface_sm.xml.flat",
@@ -104,28 +100,24 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_badge_primary_soft.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_arrow_right.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_arrow_right.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_button_primary.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_button_primary.xml"
-    },
-    {
-        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/font_red_hat_text.ttf.flat",
-        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/font/red_hat_text.ttf"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_button_primary_disabled.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_button_primary_disabled.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_verified_user.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_verified_user.xml"
     },
     {
-        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_item_admin_verification.xml.flat",
-        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/item_admin_verification.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/font_red_hat_text.ttf.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/font/red_hat_text.ttf"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_img_car_hrv.jpg.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/img_car_hrv.jpg"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_item_admin_verification.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/item_admin_verification.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_chevron_right.xml.flat",
@@ -144,36 +136,16 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_notifications.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/layout_activity_informasi_pribadi.xml.flat",
-        "source": "com.example.otwin.app-main-67:/layout/activity_informasi_pribadi.xml"
-    },
-    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_icon_rounded_primary.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_icon_rounded_primary.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_arrow_back.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_arrow_back.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_icon_container_disabled.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_icon_container_disabled.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_badge_error.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_badge_error.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_check.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_check.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_support_agent.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_support_agent.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_check.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_check.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_button_primary_pressed.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_button_primary_pressed.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/font_source_code_pro.ttf.flat",
@@ -192,12 +164,20 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_check_circle.xml"
     },
     {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_upload_area.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_upload_area.xml"
+    },
+    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_google.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_google.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_contact_emergency.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_contact_emergency.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_date_picker.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_date_picker.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_upload_area_selected.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_upload_area_selected.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_pembayaran_cash.xml.flat",
@@ -216,6 +196,14 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_badge_warning_soft.xml"
     },
     {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_calendar.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_gender.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_gender.xml"
+    },
+    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_download.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_download.xml"
     },
@@ -228,16 +216,16 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/menu/menu_admin_bottom_nav.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_button_primary_disabled.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_button_primary_disabled.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_badge_success.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_badge_success.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_airline_seat.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_airline_seat.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_button_secondary.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_button_secondary.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_image.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_image.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-hdpi_ic_launcher_round.webp.flat",
@@ -246,6 +234,10 @@
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_upload_file.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_upload_file.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_dropdown.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_dropdown.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_credit_card.xml.flat",
@@ -264,12 +256,12 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_register.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_verified.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_verified.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_button_primary_pressed.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_button_primary_pressed.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_upload.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_upload.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_arrow_right.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_arrow_right.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_admin_dashboard.xml.flat",
@@ -288,12 +280,20 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/mipmap-xxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_person.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_person.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_button_outline.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_button_outline.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_home.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_informasi_pribadi.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_informasi_pribadi.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_button_secondary.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_button_secondary.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_item_gallery_image.xml.flat",
@@ -304,28 +304,32 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/dialog_city_picker.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_button_outline.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_button_outline.xml"
+        "merged": "com.example.otwin.app-debug-65:/layout_activity_admin_dashboard.xml.flat",
+        "source": "com.example.otwin.app-main-67:/layout/activity_admin_dashboard.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_dialog_forgot_password.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/dialog_forgot_password.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_icon_container_selected.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_icon_container_selected.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_input_error.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_input_error.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_star.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_star.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_camera.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_camera.xml"
-    },
-    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_card_secondary.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_card_secondary.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_close.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_section_card.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_section_card.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_receipt_long.xml.flat",
@@ -352,8 +356,8 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/fragment_armada.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_city.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_city.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_header.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_header.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-mdpi_ic_launcher_round.webp.flat",
@@ -366,10 +370,6 @@
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_remove.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_remove.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_dropdown.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_dropdown.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_icon_circle_primary.xml.flat",
@@ -396,8 +396,8 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_otwin_logo.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_calendar.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_calendar.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_input_field.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_input_field.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_img_car_brio.jpg.flat",
@@ -412,12 +412,16 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_email.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_email.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_email.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_email.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_otwin_foreground.jpg.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_otwin_foreground.jpg"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_icon_container_selected.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_icon_container_selected.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_search.xml.flat",
@@ -428,24 +432,28 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/xml/data_extraction_rules.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_save.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_save.xml"
-    },
-    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_arrow_back.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_arrow_back.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_upload_area_error.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_upload_area_error.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_save.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_save.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_input_disabled.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_input_disabled.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_back_button.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_back_button.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_pembayaran_qris.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_pembayaran_qris.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_icon_container_disabled.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_icon_container_disabled.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_contact_emergency.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_contact_emergency.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_main.xml.flat",
@@ -456,8 +464,8 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_payments.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_input_focused.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_input_focused.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_input_focused.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_input_focused.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_launcher_background.xml.flat",
@@ -472,28 +480,16 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_local_gas_station.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_bottom_action.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_bottom_action.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_phone.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_phone.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_upload_border.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_upload_border.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_dialog_notifications.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/dialog_notifications.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_location.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_location.xml"
-    },
-    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-mdpi_ic_launcher.webp.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/mipmap-mdpi/ic_launcher.webp"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_upload_border.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_upload_border.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_hapus_mobil.xml.flat",
@@ -516,8 +512,20 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/img_car_xpander.jpg"
     },
     {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_city.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_city.xml"
+    },
+    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-anydpi-v26_ic_launcher.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_dropdown.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_dropdown.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_camera.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_camera.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
@@ -526,10 +534,6 @@
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/color_selector_nav_item.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/color/selector_nav_item.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_icon_container.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_icon_container.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_badge_neutral_soft.xml.flat",
@@ -548,24 +552,20 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_login.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_postal_code.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_postal_code.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_bottom_action.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_bottom_action.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_badge_success.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_badge_success.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_image.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_image.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_icon_container.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_icon_container.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_mail.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_mail.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_document.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_document.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_screen.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_screen.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_item_booking_card.xml.flat",
@@ -580,8 +580,8 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_add.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_upload_area_selected.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_upload_area_selected.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_input_disabled.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_input_disabled.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/menu_menu_bottom_nav.xml.flat",
@@ -636,28 +636,28 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_status_pembayaran.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_dropdown.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_dropdown.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_back_button.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_back_button.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_id_card.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_id_card.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_input_field.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_input_field.xml"
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_bg_divider.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/bg_divider.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_location.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_location.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_document.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_document.xml"
+    },
+    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_hourglass_top.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_hourglass_top.xml"
+    },
+    {
+        "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/drawable_ic_postal_code.xml.flat",
+        "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/drawable/ic_postal_code.xml"
     },
     {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_kelola_armada.xml.flat",
@@ -680,19 +680,7 @@
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/item_admin_vehicle.xml"
     },
     {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_upload_area.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_upload_area.xml"
-    },
-    {
         "merged": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-debug-65:/layout_activity_detail_armada.xml.flat",
         "source": "/home/xav/.gradle/daemon/9.6.0/com.example.otwin.app-main-67:/layout/activity_detail_armada.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_ic_close.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/ic_close.xml"
-    },
-    {
-        "merged": "com.example.otwin.app-debug-65:/drawable_bg_section_card.xml.flat",
-        "source": "com.example.otwin.app-main-67:/drawable/bg_section_card.xml"
     }
 ]

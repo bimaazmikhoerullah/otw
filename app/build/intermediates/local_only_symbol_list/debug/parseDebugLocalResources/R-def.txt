@@ -292,7 +292,11 @@ id bannerLoginError
 id bannerRegisterError
 id bottomNavAdmin
 id bottomNavigation
+id btnAdminFinancialReport
 id btnAdminLogout
+id btnAdminMaintenance
+id btnAdminPricingPromo
+id btnAdminReturnInspection
 id btnApprove
 id btnBack
 id btnBookingPrimary
@@ -601,6 +605,10 @@ id tvLihatMobilHarga
 id tvLihatMobilKategori
 id tvLihatMobilNama
 id tvLoginError
+id tvMetricActive
+id tvMetricAvailable
+id tvMetricPending
+id tvMetricRevenue
 id tvNotificationBody
 id tvNotificationTime
 id tvNotificationTitle
