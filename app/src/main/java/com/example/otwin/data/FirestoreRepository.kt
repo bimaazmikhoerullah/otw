@@ -841,6 +841,31 @@ class FirestoreRepository(
         }
     }
 
+    suspend fun updateBookingStatusByAdmin(
+        bookingId: String,
+        paymentStatus: String,
+        orderLifecycleStatus: String,
+        adminNote: String = ""
+    ): Result<Unit> {
+        return try {
+            val firestore = db()
+            val updates = mutableMapOf<String, Any>(
+                "paymentStatus" to paymentStatus,
+                "orderLifecycleStatus" to orderLifecycleStatus,
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            if (adminNote.isNotBlank()) {
+                updates["adminNote"] = adminNote.trim()
+            }
+            firestore.collection(COL_BOOKINGS).document(bookingId).update(updates).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(Exception(FirebaseClient.mapErrorMessage(e, "Gagal memperbarui status pesanan.")))
+        }
+    }
+
     private fun resolveFileName(uri: Uri, fallback: String): String {
         val cursor = runCatching {
             context.contentResolver.query(uri, null, null, null, null)
